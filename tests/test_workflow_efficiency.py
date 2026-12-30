@@ -14,7 +14,8 @@ class WorkflowEfficiencyTests(unittest.TestCase):
 
     def test_only_outdated_pr_checks_can_be_cancelled(self):
         self.assertIn("concurrency:", WORKFLOW)
-        self.assertIn("github.event.pull_request.number || github.ref", WORKFLOW)
+        self.assertIn("group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}", WORKFLOW)
+        self.assertNotIn("github.event.pull_request.number || github.ref", WORKFLOW)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", WORKFLOW)
 
     def test_python_cache_keeps_pinned_dependencies(self):
